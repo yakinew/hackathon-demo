@@ -1,0 +1,15 @@
+{
+  "name": "hackathon-demo",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.mjs && npm install && npm --prefix frontend install",
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node scripts/venv-run.mjs -m uvicorn backend.main:app --reload --reload-dir backend --port 8000",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm run build && node scripts/venv-run.mjs -m uvicorn backend.main:app --port 8000"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
