@@ -142,6 +142,23 @@ Vite מעביר כל בקשה שמתחילה ב-`/api` לשרת הפייתון, 
 
 **לסיכום:** `npm run dev` לעבודה, `npm start` להצגה (דמו).
 
+### גישה מהטלפון או ממחשב אחר ברשת
+
+כברירת מחדל השרת זמין רק מהמחשב שלכם (`localhost`), כדי שאף אחד אחר ברשת לא יוכל להיכנס אליו. כדי לפתוח את האתר מהטלפון, או להציג אותו ממחשב של חבר לצוות, משתמשים בגרסת `:lan` של הפקודות:
+
+```text
+npm run start:lan     ← כמו npm start, אבל פתוח לרשת
+npm run dev:lan       ← כמו npm run dev, אבל פתוח לרשת
+```
+
+הפקודה מדפיסה בטרמינל את הכתובת לפתיחה, למשל `http://192.168.1.23:8000` (ב-`dev:lan` הכתובת מופיעה בשורה `Network`, עם פורט 5173). מקלידים את הכתובת הזו בדפדפן של הטלפון.
+
+**חשוב לדעת:**
+- הטלפון והמחשב צריכים להיות **מחוברים לאותה רשת Wi-Fi**.
+- **Windows** יקפיץ חלון של חומת האש (Firewall) בהרצה הראשונה. מאשרים גישה, לפחות ל-**Private networks**. אם ה-Wi-Fi מוגדר ב-Windows כרשת **Public**, החיבור ייחסם.
+- **ברשתות של מכללות, אירועים ובתי קפה** החיבור בין מכשירים לרוב חסום (Client Isolation). אם זה לא עובד, הדרך הכי פשוטה היא לפתוח **נקודה חמה (Hotspot) בטלפון** ולחבר אליה את המחשב.
+- כל מי שמחובר לאותה רשת יכול להיכנס לאתר, אז משתמשים בזה רק כשצריך.
+
 ### מבנה התיקיות
 
 ```text
@@ -203,6 +220,7 @@ const rollDice = () => api("/dice").then((d) => setDice(d.value));
 | Linux: `Could not create the virtual environment` | מריצים `sudo apt install python3-venv` ואז שוב `npm run setup`. |
 | `Python environment not found` | עוד לא הרצתם `npm run setup`. |
 | `Address already in use` / `port is already in use` | משהו כבר תופס את הפורט (אולי הרצה קודמת שלא נסגרה). הכי פשוט: לסגור את כל הטרמינלים ולנסות שוב. אחרת: **Windows**: `netstat -ano \| findstr :8000`, ואז `taskkill /PID <המספר שבסוף השורה> /F`. **Linux / Mac**: `lsof -ti :8000 \| xargs kill`. (אותו דבר עם 5173.) |
+| הטלפון לא מצליח להיכנס לכתובת | בודקים שהרצתם `start:lan` או `dev:lan` (ולא את הרגילות), שהטלפון על אותו Wi-Fi, ושאישרתם את חומת האש ב-Windows. ברשת ציבורית: נקודה חמה מהטלפון (ראו "גישה מהטלפון"). |
 | הדף כותב "Frontend not built yet" | הרצתם את השרת בלי לבנות. השתמשו ב-`npm start`, שבונה ומריץ. |
 | שיניתי קוד React ולא רואים שינוי ב-8000 | ב-`npm start` צריך לעצור ולהריץ מחדש. בזמן עבודה עדיף `npm run dev` ופורט 5173. |
 | הרשימה התרוקנה | היא נשמרת רק בזיכרון של השרת, ולכן מתאפסת בכל הפעלה מחדש. לשמירה קבועה צריך מסד נתונים (למשל SQLite). |
@@ -348,6 +366,23 @@ Vite forwards every request starting with `/api` to the Python server, so from t
 
 **In short:** `npm run dev` for working, `npm start` for presenting (the demo).
 
+### Access from a phone or another computer on the network
+
+By default the server is reachable only from your own computer (`localhost`), so nobody else on the network can get in. To open the site on your phone, or show it from a teammate's computer, use the `:lan` version of the commands:
+
+```text
+npm run start:lan     ← like npm start, but open to the network
+npm run dev:lan       ← like npm run dev, but open to the network
+```
+
+The command prints the address to open in the terminal, for example `http://192.168.1.23:8000` (with `dev:lan` it appears on the `Network` line, with port 5173). Type that address into your phone's browser.
+
+**Good to know:**
+- The phone and the computer must be **on the same Wi-Fi network**.
+- **Windows** shows a Firewall popup on the first run. Allow access, at least for **Private networks**. If Windows has your Wi-Fi set as a **Public** network, the connection will be blocked.
+- **On college, event and café networks**, devices usually can't reach each other (Client Isolation). If it doesn't work, the simplest fix is to turn on a **hotspot on your phone** and connect the computer to it.
+- Anyone on the same network can open the site, so use this only when you need it.
+
 ### Folder structure
 
 ```text
@@ -409,6 +444,7 @@ Save, and the card shows up in the browser right away.
 | Linux: `Could not create the virtual environment` | Run `sudo apt install python3-venv`, then `npm run setup` again. |
 | `Python environment not found` | You haven't run `npm run setup` yet. |
 | `Address already in use` / `port is already in use` | Something is already using the port (maybe an earlier run that didn't close). Simplest fix: close all terminals and try again. Otherwise: **Windows**: `netstat -ano \| findstr :8000`, then `taskkill /PID <number at the end of the line> /F`. **Linux / Mac**: `lsof -ti :8000 \| xargs kill`. (Same for 5173.) |
+| The phone can't open the address | Make sure you ran `start:lan` or `dev:lan` (not the regular ones), the phone is on the same Wi-Fi, and you allowed the Windows Firewall prompt. On a public network: use a phone hotspot (see "Access from a phone"). |
 | The page says "Frontend not built yet" | You ran the server without building. Use `npm start`, which builds and runs. |
 | I changed React code and see no change on 8000 | With `npm start` you need to stop and run again. While working, prefer `npm run dev` and port 5173. |
 | The list is empty again | It's kept only in the server's memory, so it resets on every restart. For permanent storage you need a database (e.g. SQLite). |

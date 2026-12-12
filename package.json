@@ -4,10 +4,13 @@
   "scripts": {
     "setup": "node scripts/setup.mjs && npm install && npm --prefix frontend install",
     "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:lan": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web:lan\"",
     "dev:api": "node scripts/venv-run.mjs -m uvicorn backend.main:app --reload --reload-dir backend --port 8000",
     "dev:web": "npm --prefix frontend run dev",
+    "dev:web:lan": "npm --prefix frontend run dev -- --host",
     "build": "npm --prefix frontend run build",
-    "start": "npm run build && node scripts/venv-run.mjs -m uvicorn backend.main:app --port 8000"
+    "start": "npm run build && node scripts/venv-run.mjs -m uvicorn backend.main:app --port 8000",
+    "start:lan": "npm run build && node scripts/lan-urls.mjs 8000 && node scripts/venv-run.mjs -m uvicorn backend.main:app --host 0.0.0.0 --port 8000"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"
